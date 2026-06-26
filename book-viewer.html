@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width,initial-scale=1'>
+  <title>Book Reader - DYverse Library</title>
+  <link rel='stylesheet' href='css/style.css'>
+  <style>
+    .reader-container{display:flex;gap:16px;margin:16px 0}
+    .book-metadata{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;padding:12px;background:#f0f4ff;border-radius:8px}
+    .book-metadata div{font-size:0.9rem}
+    .book-metadata strong{color:var(--primary)}
+    .book-content{background:var(--card);border:1px solid var(--border);padding:24px;border-radius:8px;line-height:1.8;color:#374151;min-height:400px}
+    @media(max-width:768px){
+      .book-metadata{grid-template-columns:1fr}
+      .book-content{padding:16px}
+    }
+  </style>
+</head>
+<body>
+<div class='phone'>
+<header class="topbar">
+  <div class="brand"><a href="index.html">📚 DYverse Library</a></div>
+  <form class="search" id="search-form" onsubmit="handleSearch(event)" method="get">
+    <input type="search" id="search-input" name="q" placeholder="Search books, authors...">
+  </form>
+  <nav class="navlinks">
+    <a href="books.html">📖 Books</a>
+    <a href="dashboard.html">📊 Dashboard</a>
+    <a href="profile.html">👤 Profile</a>
+    <a id="auth-link" href="login.html">Login</a>
+  </nav>
+</header>
+
+<main>
+  <section class='card'>
+    <div id="book-not-found" style="display:none">
+      <p class='muted'>Book not found. <a href="books.html">Browse books</a></p>
+    </div>
+    
+    <div id="book-content-area">
+      <!-- Will be populated by JS -->
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>DYverse Library</strong></p>
+  <p>© 2026 All rights reserved</p>
+  <p><a href="library-rules.html">Library Rules</a> | <a href="#">Contact Us</a> | <a href="#">FAQ</a></p>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  function getBookIdFromUrl(){
+    const params = new URLSearchParams(location.search);
+    return params.get('id');
+  }
+
+  function renderBook(bookId){
+    const book = LibraryAuth.getBook(bookId);
+    const area = document.getElementById('book-content-area');
+    const notFound = document.getElementById('book-not-found');
+
+    if(!book){
+      area.innerHTML = '';
+      notFound.style.display = 'block';
+      return;
+    }
+
+    notFound.style.display = 'none';
+    area.innerHTML = `
+      <div>
+        <div style="display:flex;gap:16px;margin-bottom:20px">
+          <div style="font-size:5rem">${book.cover}</div>
+          <div>
+            <h1 style="font-size:2rem;color:var(--primary);margin:0">${book.title}</h1>
+            <p style="color:var(--muted);font-size:1.1rem">by ${book.author}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <span class='badge primary'>${book.genre}</span>
+              <span class='badge ${book.access === 'paid' ? 'warning' : 'success'}'>${book.access === 'paid' ? 'Paid Preview' : 'Free Access'}</span>
+              <span class='badge secondary' style="background:rgba(37,99,235,0.1);color:var(--accent);border:none">${book.level}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class='book-metadata'>
+          <div><strong>ISBN:</strong><br>${book.isbn}</div>
+          <div><strong>Year:</strong><br>${book.year}</div>
+          <div><strong>Genre:</strong><br>${book.genre}</div>
+          <div><strong>Access:</strong><br>${book.access === 'paid' ? 'Paid preview only' : 'Full free access'}</div>
+        </div>
+
+        <div style="margin-bottom:20px;padding:16px;background:#eef6ff;border-radius:10px;color:#1f2937">
+          <strong>Description:</strong> ${book.description}<br>
+          <small style="color:#4b5563">${book.notes}</small>
+        </div>
+
+        <h3>Book Content</h3>
+        <div class='book-content'>
+          ${book.content.split('\n').map(para => `<p>${para}</p>`).join('')}
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class='btn' onclick="window.print()" style="background:var(--accent)">📄 Print</button>
+          <button class='btn' onclick="LibraryAuth.downloadBook(${bookId}, 'txt')" style="background:var(--success)">⬇️ Download (TXT)</button>
+          <button class='btn secondary' onclick="alert('Added to your library!')">✅ Add to My Library</button>
+          <a href='books.html' class='btn secondary'>← Back to Books</a>
+        </div>
+      </div>
+    `;
+  }
+
+  function handleSearch(e){
+    e.preventDefault();
+    const query = document.getElementById('search-input').value;
+    if(query) location.href = 'search.html?q=' + encodeURIComponent(query);
+  }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const bookId = getBookIdFromUrl();
+    if(bookId){
+      renderBook(bookId);
+    } else {
+      document.getElementById('book-not-found').style.display = 'block';
+    }
+  });
+</script>
+</div>
+</body>
+</html>

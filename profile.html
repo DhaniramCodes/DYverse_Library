@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Profile - DYverse Library</title>
+<link rel='stylesheet' href='css/style.css'>
+</head>
+<body>
+<div class='phone'>
+<header class="topbar">
+	<div class="brand"><a href="index.html">📚 DYverse Library</a></div>
+	<form class="search" id="search-form" onsubmit="handleSearch(event)" method="get">
+		<input type="search" id="search-input" name="q" placeholder="Search books, authors...">
+	</form>
+	<nav class="navlinks">
+		<a href="books.html">📖 Books</a>
+		<a href="dashboard.html">📊 Dashboard</a>
+		<a href="profile.html">👤 Profile</a>
+		<a id="auth-link" href="login.html">Login</a>
+	</nav>
+</header>
+
+<main>
+	<section class='card'>
+		<h2>👤 My Profile</h2>
+		<p class='muted'>Manage your account and preferences</p>
+		
+		<div style="background:#f0f4ff;padding:16px;border-radius:8px;margin:16px 0">
+			<div style="margin:12px 0">
+				<strong style="color:var(--primary)">Username:</strong>
+				<p style="margin:4px 0" id="user-name">(Loading...)</p>
+			</div>
+			<div style="margin:12px 0">
+				<strong style="color:var(--primary)">Member Since:</strong>
+				<p style="margin:4px 0;color:var(--muted)">January 15, 2024</p>
+			</div>
+			<div style="margin:12px 0">
+				<strong style="color:var(--primary)">Account Status:</strong>
+				<p style="margin:4px 0"><span class='badge success'>Active</span></p>
+			</div>
+			<div style="margin:12px 0">
+				<strong style="color:var(--primary)">Books Borrowed:</strong>
+				<p style="margin:4px 0;color:var(--muted)">5 books</p>
+			</div>
+		</div>
+
+		<h4 style="margin-top:20px">Account Settings</h4>
+		<div style="display:grid;gap:8px">
+			<button class='btn secondary' onclick="alert('Preferences coming soon!')">⚙️ Edit Preferences</button>
+			<button class='btn secondary' onclick="alert('Payment history coming soon!')">💳 Payment History</button>
+			<button class='btn secondary' onclick="alert('Notifications coming soon!')">🔔 Notifications</button>
+		</div>
+
+		<div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border)">
+			<h4>Danger Zone</h4>
+			<button class='btn' style="background:var(--danger);color:white;width:100%" onclick="if(confirm('Are you sure?')) LibraryAuth.logout()">🚪 Logout</button>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<p><strong>DYverse Library</strong></p>
+	<p>© 2026 All rights reserved</p>
+	<p><a href="library-rules.html">Library Rules</a> | <a href="#">Contact Us</a> | <a href="#">FAQ</a></p>
+</footer>
+
+	<script src="js/app.js"></script>
+	<script>
+	function handleSearch(e){
+		e.preventDefault();
+		const query = document.getElementById('search-input').value;
+		if(query) location.href = 'search.html?q=' + encodeURIComponent(query);
+	}
+
+	document.addEventListener('DOMContentLoaded', ()=>{
+		const user = LibraryAuth.getUser();
+		if(user){
+			document.getElementById('user-name').textContent = user.username;
+		}
+	});
+	</script>
+</div>
+</body>
+</html>

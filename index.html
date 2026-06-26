@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>DYverse Library - Home</title>
+<link rel='stylesheet' href='css/style.css'>
+</head>
+<body>
+<div class='phone'>
+<header class="topbar">
+  <div class="brand"><a href="index.html">📚 DYverse Library</a></div>
+  <form class="search" action="books.html" method="get">
+    <input type="search" name="q" placeholder="Search books, authors...">
+  </form>
+  <nav class="navlinks">
+    <a href="books.html">📖 Books</a>
+    <a href="e-library.html">💻 E-Library</a>
+    <a href="study-room.html">🏫 Study Room</a>
+    <a href="notifications.html">🔔 Notifications</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="library-rules.html">📋 Rules</a>
+    <a id="auth-link" href="login.html">Login</a>
+  </nav>
+</header>
+
+<main>
+  <section class='card'>
+    <div class='hero'>
+      <div>
+        <div class='title'>Welcome to DYverse Library</div>
+        <p class='muted'>Explore free books from nursery to PhD-level and paid previews for premium titles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class='card'>
+    <h2>📚 Featured Books</h2>
+    <p class='muted'>Popular picks from our collection</p>
+    <div class='grid'>
+      <div class='book-card'>
+        <div class='book-cover'>📕</div>
+        <div class='book-info'>
+          <div class='book-title'>The Great Gatsby</div>
+          <div class='book-author'>F. Scott Fitzgerald</div>
+          <span class='badge primary'>Available</span>
+        </div>
+      </div>
+      <div class='book-card'>
+        <div class='book-cover'>📗</div>
+        <div class='book-info'>
+          <div class='book-title'>To Kill a Mockingbird</div>
+          <div class='book-author'>Harper Lee</div>
+          <span class='badge primary'>Available</span>
+        </div>
+      </div>
+      <div class='book-card'>
+        <div class='book-cover'>📘</div>
+        <div class='book-info'>
+          <div class='book-title'>1984</div>
+          <div class='book-author'>George Orwell</div>
+          <span class='badge primary'>Available</span>
+        </div>
+      </div>
+      <div class='book-card'>
+        <div class='book-cover'>📙</div>
+        <div class='book-info'>
+          <div class='book-title'>Pride and Prejudice</div>
+          <div class='book-author'>Jane Austen</div>
+          <span class='badge success'>Borrowed</span>
+        </div>
+      </div>
+    </div>
+    <a class='btn' href='books.html'>Browse All Books</a>
+  </section>
+
+  <section class='card'>
+    <h2>🎯 Quick Access</h2>
+    <div class='grid' style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+      <a href='e-library.html' class='item' style="text-decoration:none">
+        <div class='item-content'>
+          <strong>💻 E-Library</strong>
+          <p>Access digital books and journals</p>
+        </div>
+      </a>
+      <a href='study-room.html' class='item' style="text-decoration:none">
+        <div class='item-content'>
+          <strong>🏫 Study Rooms</strong>
+          <p>Book a study space</p>
+        </div>
+      </a>
+      <a href='library-card.html' class='item' style="text-decoration:none">
+        <div class='item-content'>
+          <strong>🎫 My Card</strong>
+          <p>View your library card</p>
+        </div>
+      </a>
+      <a href='ai-recommendation.html' class='item' style="text-decoration:none">
+        <div class='item-content'>
+          <strong>🤖 Recommendations</strong>
+          <p>AI-powered picks for you</p>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>DYverse Library</strong></p>
+  <p>© 2026 All rights reserved</p>
+  <p><a href="library-rules.html">Library Rules</a> | <a href="#">Contact Us</a> | <a href="#">FAQ</a></p>
+</footer>
+
+<script src="js/app.js"></script>
+</div>
+</body>
+</html>

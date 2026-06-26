@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Books - DYverse Library</title>
+<link rel='stylesheet' href='css/style.css'>
+</head>
+<body>
+<div class='phone'>
+<header class="topbar">
+	<div class="brand"><a href="index.html">📚 DYverse Library</a></div>
+	<form class="search" id="search-form" onsubmit="handleSearch(event)" method="get">
+		<input type="search" id="search-input" name="q" placeholder="Search books, authors...">
+	</form>
+	<nav class="navlinks">
+		<a href="books.html">📖 Books</a>
+		<a href="dashboard.html">📊 Dashboard</a>
+		<a href="profile.html">👤 Profile</a>
+		<a id="auth-link" href="login.html">Login</a>
+	</nav>
+</header>
+
+<main>
+	<section class='card'>
+		<h2>📚 Browse Books</h2>
+		<p class='muted'>Explore our collection of books across different genres</p>
+		
+		<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+			<button class='btn' style="background:var(--primary)" onclick="filterBooks('all')">All Books</button>
+			<button class='btn secondary' onclick="filterBooks('fiction')">📖 Fiction</button>
+			<button class='btn secondary' onclick="filterBooks('science')">🔬 Science</button>
+			<button class='btn secondary' onclick="filterBooks('history')">📜 History</button>
+			<button class='btn secondary' onclick="filterBooks('education')">🎓 Education</button>
+			<button class='btn secondary' onclick="filterBooks('health')">🩺 Health</button>
+			<button class='btn secondary' onclick="filterBooks('management')">📈 Management</button>
+			<button class='btn secondary' onclick="filterBooks('medical')">⚕️ Medical</button>
+			<button class='btn secondary' onclick="filterBooks('it')">💻 IT</button>
+			<button class='btn secondary' onclick="filterBooks('business')">💼 Business</button>
+			<button class='btn secondary' onclick="filterBooks('reference')">📘 Reference</button>
+			<button class='btn secondary' onclick="filterBooks('paid')">💰 Paid</button>
+			<button class='btn secondary' onclick="filterBooks('free')">✅ Free</button>
+		</div>
+
+		<div class='grid' id='books-grid'>
+			<!-- Books will be loaded here -->
+		</div>
+	</section>
+</main>
+
+<footer>
+	<p><strong>DYverse Library</strong></p>
+	<p>© 2026 All rights reserved</p>
+	<p><a href="library-rules.html">Library Rules</a> | <a href="#">Contact Us</a> | <a href="#">FAQ</a></p>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+let allBooks = [];
+let currentFilter = 'all';
+
+function loadBooks(){
+	allBooks = LibraryAuth.getAllBooks();
+	renderBooks();
+}
+
+function renderBooks(){
+	const grid = document.getElementById('books-grid');
+	let books = allBooks;
+
+	if(currentFilter !== 'all'){
+		if(currentFilter === 'free' || currentFilter === 'paid'){
+			books = books.filter(b => b.access === currentFilter);
+		} else {
+			books = books.filter(b => b.genre === currentFilter);
+		}
+	}
+
+	grid.innerHTML = books.map(book => `
+		<div class='book-card' style="cursor:pointer;transition:transform 0.3s" 
+			 onclick="location.href='book-viewer.html?id=${book.id}'"
+			 onmouseover="this.style.transform='translateY(-4px)'"
+			 onmouseout="this.style.transform='translateY(0)'">
+			<div style="font-size:4rem;margin-bottom:8px;text-align:center">${book.cover}</div>
+			<h3 style="font-size:1rem;margin:8px 0;height:2.5em;overflow:hidden">${book.title}</h3>
+			<p style="font-size:0.85rem;color:var(--muted);margin:4px 0">by ${book.author}</p>
+			<p style="font-size:0.8rem;color:#4b5563;margin:0;height:2.3em;overflow:hidden">${book.description}</p>
+			<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+				<span class='badge primary'>${book.genre}</span>
+				<span class='badge ${book.access === 'paid' ? 'warning' : 'success'}'>${book.access === 'paid' ? 'Paid' : 'Free'}</span>
+				<span class='badge secondary' style="background:rgba(37,99,235,0.1);color:var(--accent);border:none">${book.level}</span>
+			</div>
+			<button class='btn' style="width:100%;margin-top:10px;font-size:0.9rem">${book.access === 'paid' ? 'Preview' : 'Read Now'}</button>
+		</div>
+	`).join('');
+}
+
+function filterBooks(filter){
+	currentFilter = filter;
+	renderBooks();
+}
+
+function handleSearch(e){
+	e.preventDefault();
+	const query = document.getElementById('search-input').value;
+	if(query) location.href = 'search.html?q=' + encodeURIComponent(query);
+}
+
+document.addEventListener('DOMContentLoaded', loadBooks);
+</script>
+</div>
+</body>
+</html>

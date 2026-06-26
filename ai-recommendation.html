@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>AI Recommendations - DYverse Library</title>
+<link rel='stylesheet' href='css/style.css'>
+</head>
+<body>
+<div class='phone'>
+<header class="topbar">
+	<div class="brand"><a href="index.html">📚 DYverse Library</a></div>
+	<form class="search" action="books.html" method="get">
+		<input type="search" name="q" placeholder="Search books, authors...">
+	</form>
+	<nav class="navlinks">
+		<a href="books.html">📖 Books</a>
+		<a href="e-library.html">💻 E-Library</a>
+		<a href="study-room.html">🏫 Study Room</a>
+		<a href="notifications.html">🔔 Notifications</a>
+		<a href="profile.html">👤 Profile</a>
+		<a href="library-rules.html">📋 Rules</a>
+		<a id="auth-link" href="login.html">Login</a>
+	</nav>
+</header>
+
+<main>
+	<section class='card'>
+		<h2>🤖 AI Recommendations</h2>
+		<p class='muted'>Books picked for you based on your reading history</p>
+	</section>
+	
+	<section class='card'>
+		<h3>⭐ Personalized Picks</h3>
+		<div class='grid'>
+			<div class='book-card'>
+				<div class='book-cover' style='background:linear-gradient(135deg,#667eea,#764ba2)'>📕</div>
+				<div class='book-info'>
+					<div class='book-title'>The Midnight Library</div>
+					<div class='book-author'>Matt Haig</div>
+					<small class='muted'>Match: 92%</small>
+				</div>
+			</div>
+			<div class='book-card'>
+				<div class='book-cover' style='background:linear-gradient(135deg,#f093fb,#f5576c)'>📗</div>
+				<div class='book-info'>
+					<div class='book-title'>Atomic Habits</div>
+					<div class='book-author'>James Clear</div>
+					<small class='muted'>Match: 88%</small>
+				</div>
+			</div>
+			<div class='book-card'>
+				<div class='book-cover' style='background:linear-gradient(135deg,#4facfe,#00f2fe)'>📘</div>
+				<div class='book-info'>
+					<div class='book-title'>Project Hail Mary</div>
+					<div class='book-author'>Andy Weir</div>
+					<small class='muted'>Match: 85%</small>
+				</div>
+			</div>
+			<div class='book-card'>
+				<div class='book-cover' style='background:linear-gradient(135deg,#fa709a,#fee140)'>📙</div>
+				<div class='book-info'>
+					<div class='book-title'>The Overstory</div>
+					<div class='book-author'>Richard Powers</div>
+					<small class='muted'>Match: 81%</small>
+				</div>
+			</div>
+		</div>
+	</section>
+	
+	<section class='card'>
+		<h3>🔥 Trending Now</h3>
+		<div class='grid'>
+			<div class='book-card'>
+				<div class='book-cover' style='background:linear-gradient(135deg,#30cfd0,#330867)'>🔬</div>
+				<div class='book-info'>
+					<div class='book-title'>Educated</div>
+					<div class='book-author'>Tara Westover</div>
+					<span class='badge warning'>Trending</span>
+				</div>
+			</div>
+			<div class='book-card'>
+				<div class='book-cover' style='background:linear-gradient(135deg,#a8edea,#fed6e3)'>📖</div>
+				<div class='book-info'>
+					<div class='book-title'>Tomorrow, and Tomorrow, and Tomorrow</div>
+					<div class='book-author'>Gabrielle Zevin</div>
+					<span class='badge warning'>Trending</span>
+				</div>
+			</div>
+		</div>
+	</section>
+</main>
+
+<footer>
+	<p><strong>DYverse Library</strong></p>
+	<p>© 2026 All rights reserved</p>
+	<p><a href="library-rules.html">Library Rules</a> | <a href="#">Contact Us</a> | <a href="#">FAQ</a></p>
+</footer>
+
+	<script src="js/app.js"></script>
+</div>
+</body>
+</html>
